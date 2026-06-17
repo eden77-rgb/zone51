@@ -1,11 +1,16 @@
 using UnityEngine;
 
-public class LightController : MonoBehaviour
+public class FlashLightController : MonoBehaviour
 {
-    public KeyCode actionKey = KeyCode.F;
+    [Header("Light & Action")]
     public Light lamp;
+    public KeyCode actionKey = KeyCode.F;
 
     private bool isEnable = true;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip clickSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,6 +25,8 @@ public class LightController : MonoBehaviour
         {   
             isEnable = !isEnable;
             lamp.enabled = isEnable;
+
+            audioSource.PlayOneShot(clickSound);
 
             // print("[DEBUG]: F press, isEnable: " + isEnable);
         }
