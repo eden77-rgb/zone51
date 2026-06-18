@@ -53,4 +53,10 @@ public class FlashlightBattery : MonoBehaviour
     {
         batteryBarImage.fillAmount = currentBattery / maxBattery;
     }
+
+    public void Recharge()
+    {
+        currentBattery = maxBattery;
+        UpdateUI();
+    }
 }
