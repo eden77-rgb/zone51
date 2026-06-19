@@ -640,6 +640,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &2732863488229238887
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1640685219471337019}
+  m_Layer: 0
+  m_Name: Shadow_spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1640685219471337019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2732863488229238887}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8076960927672661249}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3097371597847429661
 GameObject:
   m_ObjectHideFlags: 0
@@ -740,8 +771,9 @@ GameObject:
   - component: {fileID: 4623627816289280413}
   - component: {fileID: 3638303488846576340}
   - component: {fileID: 1050066595111590663}
+  - component: {fileID: 2308575437039249544}
   m_Layer: 0
-  m_Name: First Person Controller
+  m_Name: First Person Controller 1
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -755,7 +787,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3279616171614895590}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.41325784, z: -0, w: 0.91061413}
+  m_LocalRotation: {x: 0, y: -0.41325533, z: 0, w: 0.9106152}
   m_LocalPosition: {x: -9.8, y: 36, z: 586.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -764,6 +796,7 @@ Transform:
   - {fileID: 1400133399184315292}
   - {fileID: 2089980772213437763}
   - {fileID: 2659648576638672293}
+  - {fileID: 1640685219471337019}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -48.819, z: 0}
 --- !u!136 &4601942785400929476
@@ -864,6 +897,22 @@ MonoBehaviour:
   headToLower: {fileID: 9142446668068416374}
   crouchYHeadPosition: 1
   colliderToLower: {fileID: 4601942785400929476}
+--- !u!114 &2308575437039249544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279616171614895590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ce4861625fd3074195b390d85840106, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashlight: {fileID: 4906786442196954974}
+  maxTimeInDark: 8
+  shadowPrefab: {fileID: 6615330427914558875, guid: 4e77de84e5ee801489aa9b40e12d09d5, type: 3}
+  spawnPoint: {fileID: 1640685219471337019}
 --- !u!1 &6587085329554220032
 GameObject:
   m_ObjectHideFlags: 0

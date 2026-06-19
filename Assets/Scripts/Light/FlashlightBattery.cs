@@ -24,7 +24,7 @@ public class FlashlightBattery : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        print("[BATTERY]: %" + currentBattery);
+        //print("[BATTERY]: %" + currentBattery);
 
         if (currentBattery <= 0)
         {
