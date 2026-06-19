@@ -17,6 +17,10 @@ public class KeyItem : MonoBehaviour
 
     private Vector3 startPosition;
 
+    public GameObject porte1;
+    public GameObject porte2;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,6 +51,8 @@ public class KeyItem : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             print("COLLIDE");
+            porte1.SetActive(false);
+            porte2.SetActive(true);
 
             Destroy(gameObject);
         }
