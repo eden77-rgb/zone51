@@ -1,51 +1,111 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
-    private GUIStyle titleStyle;
-    private GUIStyle buttonStyle;
-
     private void Awake()
     {
         Time.timeScale = 1f;
+        BuildMenuUI();
     }
 
-    private void OnGUI()
+    private void BuildMenuUI()
     {
-        float panelWidth = Mathf.Min(460f, Screen.width - 32f);
-        float panelHeight = 300f;
-        Rect panel = new Rect((Screen.width - panelWidth) * 0.5f,
-            (Screen.height - panelHeight) * 0.5f, panelWidth, panelHeight);
+        GameObject canvasObject = new GameObject("Menu Canvas", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(GraphicRaycaster));
+        Canvas canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 100;
 
-        GUI.color = new Color(0.025f, 0.035f, 0.05f, 0.94f);
-        GUI.Box(panel, GUIContent.none);
-        GUI.color = Color.white;
+        CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
 
-        titleStyle ??= new GUIStyle(GUI.skin.label)
+        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        Text title = CreateText("Title", canvasObject.transform, font, 72, FontStyle.Bold,
+            new Color(0.94f, 0.9f, 0.76f));
+        SetRect(title.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+            new Vector2(105f, 175f), new Vector2(620f, 120f));
+        title.rectTransform.pivot = new Vector2(0f, 0.5f);
+        title.text = "ZONE 51";
+        title.alignment = TextAnchor.MiddleLeft;
+
+        Button playButton = CreateButton("Play", canvasObject.transform, font, "PLAY", true);
+        PositionButton(playButton, new Vector2(120f, 20f));
+        playButton.onClick.AddListener(PlayGame);
+
+        Button settingsButton = CreateButton("Settings", canvasObject.transform, font, "SETTINGS", false);
+        PositionButton(settingsButton, new Vector2(120f, -70f));
+
+        Button quitButton = CreateButton("Quit", canvasObject.transform, font, "QUIT", true);
+        PositionButton(quitButton, new Vector2(120f, -160f));
+        quitButton.onClick.AddListener(QuitGame);
+
+        if (EventSystem.current == null)
         {
-            alignment = TextAnchor.MiddleCenter,
-            fontSize = Mathf.Clamp(Screen.width / 22, 28, 48),
-            fontStyle = FontStyle.Bold,
-            normal = { textColor = new Color(0.86f, 0.91f, 1f) }
-        };
-        buttonStyle ??= new GUIStyle(GUI.skin.button)
-        {
-            fontSize = 20,
-            fontStyle = FontStyle.Bold
-        };
+            GameObject eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            eventSystemObject.transform.SetParent(transform, false);
+        }
+    }
 
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 35f, panel.width - 40f, 75f), "ZONE 51", titleStyle);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 108f, panel.width - 40f, 30f),
-            "The lights won't keep you safe forever.",
-            new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 15 });
+    private static void PositionButton(Button button, Vector2 position)
+    {
+        RectTransform rect = button.GetComponent<RectTransform>();
+        SetRect(rect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), position, new Vector2(360f, 74f));
+        rect.pivot = new Vector2(0f, 0.5f);
+    }
 
-        Rect playButton = new Rect(panel.x + 80f, panel.y + 165f, panel.width - 160f, 48f);
-        if (GUI.Button(playButton, "PLAY", buttonStyle))
-            SceneManager.LoadScene("prototype_main");
+    private static Button CreateButton(string objectName, Transform parent, Font font, string label, bool interactable)
+    {
+        GameObject buttonObject = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer),
+            typeof(Image), typeof(Button));
+        buttonObject.transform.SetParent(parent, false);
+        Image image = buttonObject.GetComponent<Image>();
+        image.color = new Color(0.015f, 0.02f, 0.03f, interactable ? 0.82f : 0.48f);
+        Button button = buttonObject.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.interactable = interactable;
 
-        Rect quitButton = new Rect(panel.x + 80f, panel.y + 225f, panel.width - 160f, 40f);
-        if (GUI.Button(quitButton, "QUIT", buttonStyle))
-            Application.Quit();
+        Text text = CreateText("Label", buttonObject.transform, font, 28, FontStyle.Bold,
+            interactable ? Color.white : new Color(0.62f, 0.62f, 0.62f));
+        SetRect(text.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        text.text = label;
+        text.alignment = TextAnchor.MiddleCenter;
+        return button;
+    }
+
+    private static Text CreateText(string objectName, Transform parent, Font font, int fontSize,
+        FontStyle style, Color color)
+    {
+        GameObject textObject = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+        textObject.transform.SetParent(parent, false);
+        Text text = textObject.GetComponent<Text>();
+        text.font = font;
+        text.fontSize = fontSize;
+        text.fontStyle = style;
+        text.color = color;
+        text.raycastTarget = false;
+        return text;
+    }
+
+    private static void SetRect(RectTransform rect, Vector2 min, Vector2 max, Vector2 position, Vector2 size)
+    {
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+    }
+
+    private static void PlayGame()
+    {
+        SceneManager.LoadScene("prototype_main");
+    }
+
+    private static void QuitGame()
+    {
+        Application.Quit();
     }
 }

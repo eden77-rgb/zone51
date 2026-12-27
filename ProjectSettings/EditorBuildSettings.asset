@@ -12,12 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/prototype_main.unity
     guid: 46f9009e20c5a7d4b8d2d1797493561c
   - enabled: 1
-    path: Assets/Scenes/DEBUG/Shadow.unity
-    guid: 39af1285a1bdb214c97e66ee0f235b6d
-  - enabled: 1
-    path: Assets/Scenes/DEBUG/Terrain.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
     path: Assets/Scenes/inside.unity
     guid: 9e9aec8689f470943a25d0697a6adae2
   m_configObjects:
