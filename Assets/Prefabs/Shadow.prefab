@@ -1547,9 +1547,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkSpeed: 2
-  runSpeed: 4
+  runSpeed: 10
   maxDistance: 15
   gravity: 9.81
+  turnSpeed: 300
+  acceleration: 12
+  losePlayerDistance: 45
+  maxChaseDuration: 30
   crouchToStandDuration: 2.5
   walkDuration: 3
 --- !u!82 &2418722967846729089

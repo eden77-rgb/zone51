@@ -665,7 +665,7 @@ Transform:
   m_GameObject: {fileID: 2732863488229238887}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: 8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -913,6 +913,12 @@ MonoBehaviour:
   maxTimeInDark: 8
   shadowPrefab: {fileID: 6615330427914558875, guid: 4e77de84e5ee801489aa9b40e12d09d5, type: 3}
   spawnPoint: {fileID: 1640685219471337019}
+  streetlightSafeRadius: 14
+  fearCamera: {fileID: 0}
+  fearSmoothing: 4
+  maximumFovPulse: 5
+  maximumCameraShake: 0.045
+  deathTransitionDelay: 1.5
 --- !u!1 &6587085329554220032
 GameObject:
   m_ObjectHideFlags: 0

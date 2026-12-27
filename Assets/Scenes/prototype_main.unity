@@ -7464,6 +7464,10 @@ PrefabInstance:
       propertyPath: shadowPrefab
       value: 
       objectReference: {fileID: 1002364957}
+    - target: {fileID: 2308575437039249544, guid: 85842e9455b4aa5438c56b7f841da49b, type: 3}
+      propertyPath: fearSmoothing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3279616171614895590, guid: 85842e9455b4aa5438c56b7f841da49b, type: 3}
       propertyPath: m_Name
       value: First Person Controller
