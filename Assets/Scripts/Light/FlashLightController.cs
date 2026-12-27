@@ -6,7 +6,6 @@ public class FlashLightController : MonoBehaviour
     public Light lamp;
     public KeyCode actionKey = KeyCode.F;
 
-    private bool isEnable = true;
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -22,11 +21,14 @@ public class FlashLightController : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(actionKey))
-        {   
-            isEnable = !isEnable;
-            lamp.enabled = isEnable;
+        {
+            if (lamp == null)
+                return;
 
-            audioSource.PlayOneShot(clickSound);
+            lamp.enabled = !lamp.enabled;
+
+            if (audioSource != null && clickSound != null)
+                audioSource.PlayOneShot(clickSound);
 
             // print("[DEBUG]: F press, isEnable: " + isEnable);
         }

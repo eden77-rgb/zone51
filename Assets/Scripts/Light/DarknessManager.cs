@@ -77,7 +77,7 @@ public class DarknessManager : MonoBehaviour
     public void PlayerDied()
     {
         // Debug.LogError("[DEBUG] Die");
-        Invoke("RestartGame", 2f);
+        Invoke(nameof(RestartGame), 2f);
     }
 
     void RestartGame()

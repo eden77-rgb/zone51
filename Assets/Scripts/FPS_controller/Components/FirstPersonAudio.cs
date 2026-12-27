@@ -53,8 +53,8 @@ public class FirstPersonAudio : MonoBehaviour
         if (crouch)
         {
             crouchStartAudio = GetOrCreateAudioSource("Crouch Start Audio");
-            crouchStartAudio = GetOrCreateAudioSource("Crouched Audio");
-            crouchStartAudio = GetOrCreateAudioSource("Crouch End Audio");
+            crouchedAudio = GetOrCreateAudioSource("Crouched Audio");
+            crouchEndAudio = GetOrCreateAudioSource("Crouch End Audio");
         }
     }
 
@@ -121,7 +121,8 @@ public class FirstPersonAudio : MonoBehaviour
     void SubscribeToEvents()
     {
         // PlayLandingAudio when Grounded.
-        groundCheck.Grounded += PlayLandingAudio;
+        if (groundCheck)
+            groundCheck.Grounded += PlayLandingAudio;
 
         // PlayJumpAudio when Jumped.
         if (jump)
@@ -140,7 +141,8 @@ public class FirstPersonAudio : MonoBehaviour
     void UnsubscribeToEvents()
     {
         // Undo PlayLandingAudio when Grounded.
-        groundCheck.Grounded -= PlayLandingAudio;
+        if (groundCheck)
+            groundCheck.Grounded -= PlayLandingAudio;
 
         // Undo PlayJumpAudio when Jumped.
         if (jump)
@@ -180,7 +182,7 @@ public class FirstPersonAudio : MonoBehaviour
 
     static void PlayRandomClip(AudioSource audio, AudioClip[] clips)
     {
-        if (!audio || clips.Length <= 0)
+        if (!audio || clips == null || clips.Length <= 0)
             return;
 
         // Get a random clip. If possible, make sure that it's not the same as the clip that is already on the audiosource.

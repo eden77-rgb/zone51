@@ -28,14 +28,14 @@ public class FlashlightBattery : MonoBehaviour
 
         if (currentBattery <= 0)
         {
-            if (flashlight.enabled)
+            if (flashlight != null && flashlight.enabled)
             {
                 flashlight.enabled = false;
             }
             return;
         }
 
-        if (flashlight.enabled && currentBattery > 0)
+        if (flashlight != null && flashlight.enabled && currentBattery > 0)
         {
             currentBattery -= drainRate * Time.deltaTime;
 
@@ -51,7 +51,8 @@ public class FlashlightBattery : MonoBehaviour
 
     void UpdateUI()
     {
-        batteryBarImage.fillAmount = currentBattery / maxBattery;
+        if (batteryBarImage != null && maxBattery > 0f)
+            batteryBarImage.fillAmount = currentBattery / maxBattery;
     }
 
     public void Recharge()
