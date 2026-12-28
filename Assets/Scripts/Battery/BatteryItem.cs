@@ -38,17 +38,20 @@ public class BatteryItem : MonoBehaviour
             transform.position = new Vector3(transform.position.x, newY, transform.position.z);
         }
 
-        float t = Mathf.PingPong(Time.time * pulseSpeed, 1f);
-        auraLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
+        if (auraLight != null)
+        {
+            float t = Mathf.PingPong(Time.time * pulseSpeed, 1f);
+            auraLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            print("COLLIDE");
             FlashlightBattery playerBattery = other.GetComponentInChildren<FlashlightBattery>();
-            playerBattery.Recharge();
+            if (playerBattery != null)
+                playerBattery.Recharge();
 
             Destroy(gameObject);
         }

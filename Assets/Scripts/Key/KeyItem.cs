@@ -42,17 +42,19 @@ public class KeyItem : MonoBehaviour
             transform.position = new Vector3(transform.position.x, newY, transform.position.z);
         }
 
-        float t = Mathf.PingPong(Time.time * pulseSpeed, 1f);
-        auraLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
+        if (auraLight != null)
+        {
+            float t = Mathf.PingPong(Time.time * pulseSpeed, 1f);
+            auraLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            print("COLLIDE");
-            porte1.SetActive(false);
-            porte2.SetActive(true);
+            if (porte1 != null) porte1.SetActive(false);
+            if (porte2 != null) porte2.SetActive(true);
 
             Destroy(gameObject);
         }
