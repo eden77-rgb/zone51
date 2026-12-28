@@ -4806,7 +4806,8 @@ PrefabInstance:
       value: camping_car
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 339202629414596453, guid: 0ab5f6a9881bafd4ab96efa82306fc5d, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0ab5f6a9881bafd4ab96efa82306fc5d, type: 3}

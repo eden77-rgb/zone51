@@ -74,5 +74,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Keep the build archive convention documented, but do not commit player binaries.
+!/[Bb]uild/
+/[Bb]uild/*
+!/[Bb]uild/README.md
+
 .vscode/
 
